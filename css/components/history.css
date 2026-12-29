@@ -1,0 +1,26 @@
+.grimoire { border-radius: 14px; }
+#history-empty { text-align: center; color: var(--muted); font-style: italic; }
+
+#history {
+  list-style: none;
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(230px, 1fr));
+  gap: 8px;
+  max-height: 320px;
+  overflow-y: auto;
+}
+
+#history li {
+  display: flex;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 8px 14px;
+  border-left: 3px solid var(--blood-light);
+  background: #0b080e;
+  animation: rise 0.5s ease both;
+}
+
+#history span { overflow-wrap: anywhere; }
+#history strong { font-family: "Cinzel", serif; color: var(--gold); }
+
+@keyframes rise { from { opacity: 0; transform: translateY(10px); } }

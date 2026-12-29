@@ -1,0 +1,20 @@
+* { box-sizing: border-box; margin: 0; padding: 0; }
+
+body {
+  min-height: 100vh;
+  padding: 24px 16px 48px;
+  color: var(--bone);
+  font: 500 1.15rem/1.4 "Cormorant Garamond", Georgia, serif;
+  background:
+    radial-gradient(ellipse at 50% -10%, #3a0d22 0%, transparent 55%),
+    radial-gradient(ellipse at 50% 120%, #1d1030 0%, transparent 60%),
+    var(--black);
+  background-attachment: fixed;
+}
+
+h2 {
+  font: 700 1.5rem "Cinzel", serif;
+  text-align: center;
+  color: var(--gold);
+  letter-spacing: 2px;
+}

@@ -1,0 +1,15 @@
+main {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 24px;
+  max-width: 1040px;
+  margin: 0 auto;
+}
+
+.ritual, .grimoire { grid-column: 1 / -1; }
+
+.row { display: flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: 10px; }
+
+@media (max-width: 760px) {
+  main { grid-template-columns: minmax(0, 1fr); }
+}

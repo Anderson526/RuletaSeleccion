@@ -1,0 +1,117 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Ruletas del Destino</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@500;700&family=Cormorant+Garamond:wght@500;700&family=UnifrakturMaguntia&display=swap" rel="stylesheet">
+  <!-- El orden importa: base → layout → componentes → motion -->
+  <link rel="stylesheet" href="css/base/variables.css">
+  <link rel="stylesheet" href="css/base/base.css">
+  <link rel="stylesheet" href="css/layout/header.css">
+  <link rel="stylesheet" href="css/layout/grid.css">
+  <link rel="stylesheet" href="css/components/panel.css">
+  <link rel="stylesheet" href="css/components/wheel.css">
+  <link rel="stylesheet" href="css/components/forms.css">
+  <link rel="stylesheet" href="css/components/buttons.css">
+  <link rel="stylesheet" href="css/components/ritual.css">
+  <link rel="stylesheet" href="css/components/history.css">
+  <link rel="stylesheet" href="css/components/modal.css">
+  <link rel="stylesheet" href="css/components/embers.css">
+  <link rel="stylesheet" href="css/base/motion.css">
+</head>
+<body>
+  <div id="embers" aria-hidden="true"></div>
+
+  <header>
+    <h1>Ruletas del Destino</h1>
+    <p class="subtitle">Un nombre, un número, un pacto sellado</p>
+    <ol class="steps">
+      <li><b>I</b> Escribe los nombres</li>
+      <li><b>II</b> Elige los números</li>
+      <li><b>III</b> Invoca el destino</li>
+    </ol>
+  </header>
+
+  <main>
+    <section class="panel" aria-labelledby="names-title">
+      <h2 id="names-title">Las Almas</h2>
+      <p class="counter" id="names-count"></p>
+      <div class="wheel-box">
+        <div class="pointer" id="names-pointer"></div>
+        <canvas id="names-wheel" width="600" height="600" role="img" aria-label="Ruleta de nombres"></canvas>
+        <div class="hub" aria-hidden="true">✠</div>
+      </div>
+      <output class="readout" id="names-readout"></output>
+      <label for="names-input">Nombres <small>(uno por línea o separados por comas)</small></label>
+      <textarea id="names-input" rows="6" spellcheck="false" placeholder="Morgana&#10;Lucian&#10;Elvira"></textarea>
+      <div class="row">
+        <button type="button" class="ghost" id="names-clear">Vaciar nombres</button>
+      </div>
+    </section>
+
+    <section class="panel" aria-labelledby="numbers-title">
+      <h2 id="numbers-title">Los Números</h2>
+      <p class="counter" id="numbers-count"></p>
+      <div class="wheel-box">
+        <div class="pointer" id="numbers-pointer"></div>
+        <canvas id="numbers-wheel" width="600" height="600" role="img" aria-label="Ruleta de números"></canvas>
+        <div class="hub" aria-hidden="true">☾</div>
+      </div>
+      <output class="readout" id="numbers-readout"></output>
+      <label for="numbers-input">Números <small>(ej: 7, 13 o rangos como 1-50)</small></label>
+      <textarea id="numbers-input" rows="6" spellcheck="false" placeholder="1-50"></textarea>
+      <form class="row" id="range-form">
+        <label>Del <input type="number" id="range-from" value="1" min="0" max="999999" required></label>
+        <label>al <input type="number" id="range-to" value="50" min="0" max="999999" required></label>
+        <button type="submit" class="ghost" id="range-button">Generar</button>
+        <button type="button" class="ghost" id="numbers-clear">Vaciar</button>
+      </form>
+    </section>
+
+    <div class="ritual">
+      <button type="button" id="spin">Invocar el destino</button>
+      <p id="status" role="status"></p>
+      <label class="check">
+        <input type="checkbox" id="remove-matched" checked>
+        Retirar de las ruletas a los ya emparejados
+      </label>
+    </div>
+
+    <section class="panel grimoire" aria-labelledby="history-title">
+      <h2 id="history-title">Grimorio de Pactos</h2>
+      <p id="history-empty">Aún no se ha sellado ningún pacto.</p>
+      <ol id="history"></ol>
+      <div class="row">
+        <button type="button" class="ghost" id="copy-history">Copiar lista</button>
+        <button type="button" class="ghost" id="reset-history">Reiniciar pactos</button>
+      </div>
+    </section>
+  </main>
+
+  <dialog id="result" aria-labelledby="result-title">
+    <canvas id="confetti" aria-hidden="true"></canvas>
+    <form method="dialog" class="card">
+      <h2 id="result-title">Pacto sellado</h2>
+      <p class="result-name" id="result-name"></p>
+      <p class="result-link">✦ unido al número ✦</p>
+      <p class="result-number" id="result-number"></p>
+      <button autofocus>Continuar</button>
+    </form>
+  </dialog>
+
+  <script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.9.3/dist/confetti.browser.min.js"></script>
+  <!-- Scripts clásicos (funcionan con doble clic). El orden importa: config → core → components → app -->
+  <script src="js/config.js"></script>
+  <script src="js/core/parser.js"></script>
+  <script src="js/core/pacts.js"></script>
+  <script src="js/core/storage.js"></script>
+  <script src="js/components/wheel.js"></script>
+  <script src="js/components/history.js"></script>
+  <script src="js/components/result-modal.js"></script>
+  <script src="js/components/embers.js"></script>
+  <script src="js/app.js"></script>
+</body>
+</html>

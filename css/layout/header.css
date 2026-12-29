@@ -1,0 +1,26 @@
+header { text-align: center; margin-bottom: 28px; }
+
+h1 {
+  font: 400 clamp(2.4rem, 7vw, 4.6rem)/1.1 "UnifrakturMaguntia", serif;
+  color: var(--bone);
+  animation: candle 4s ease-in-out infinite;
+}
+
+@keyframes candle {
+  0%, 100% { text-shadow: 0 0 12px var(--blood-light), 0 0 34px var(--blood); }
+  50% { text-shadow: 0 0 20px var(--blood-light), 0 0 54px var(--blood); }
+}
+
+.subtitle { font-style: italic; color: var(--gold); }
+
+.steps {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 8px 28px;
+  margin-top: 14px;
+  list-style: none;
+  color: var(--muted);
+}
+
+.steps b { font-family: "Cinzel", serif; color: var(--blood-light); margin-right: 4px; }

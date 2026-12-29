@@ -1,0 +1,18 @@
+#embers { position: fixed; inset: 0; overflow: hidden; pointer-events: none; z-index: -1; }
+
+#embers i {
+  position: absolute;
+  bottom: -10px;
+  width: 4px;
+  height: 4px;
+  border-radius: 50%;
+  background: #ff7a4d;
+  box-shadow: 0 0 8px 2px var(--blood-light);
+  opacity: 0;
+  animation: ember linear infinite;
+}
+
+@keyframes ember {
+  15% { opacity: 0.8; }
+  100% { opacity: 0; transform: translate(40px, -100vh); }
+}

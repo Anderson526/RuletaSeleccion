@@ -1,0 +1,13 @@
+/* Zona central: botón de giro, mensajes y opciones. */
+.ritual { text-align: center; }
+
+#spin { font-size: 1.5rem; padding: 18px 46px; border-width: 2px; letter-spacing: 2px; }
+#spin:not(:disabled) { animation: pulse 2.6s ease-in-out infinite; }
+
+@keyframes pulse { 50% { box-shadow: 0 0 30px var(--blood-light); } }
+
+#status { min-height: 1.6em; margin: 10px 0 4px; color: var(--gold); font-style: italic; }
+
+.check { display: inline-flex; gap: 8px; align-items: center; color: var(--muted); }
+.check input { accent-color: var(--blood-light); width: 18px; height: 18px; }
+.check input:focus-visible { outline: 2px solid var(--bone); outline-offset: 3px; }

@@ -1,0 +1,23 @@
+small { color: var(--muted); }
+
+textarea, input[type="number"] {
+  color: var(--bone);
+  background: #0b080e;
+  border: 1px solid #5c4a2c;
+  border-radius: 6px;
+  padding: 8px 10px;
+  font: inherit;
+  transition: border-color 0.3s, box-shadow 0.3s;
+}
+
+textarea { width: 100%; resize: vertical; }
+
+input[type="number"] { width: 92px; }
+
+textarea:focus, input:focus {
+  outline: none;
+  border-color: var(--gold);
+  box-shadow: 0 0 12px #c9a45c66;
+}
+
+textarea:disabled, input:disabled { opacity: 0.45; cursor: not-allowed; }
