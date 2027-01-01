@@ -3,7 +3,19 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Ruletas del Destino</title>
+  <title>Ruletas del Destino | Sorteo de nombres y números</title>
+  <meta name="description" content="Sortea nombres y números con Ruletas del Destino. Personaliza las ruletas, descubre cada pareja y guarda tus resultados en un juego de temática gótica.">
+  <meta name="robots" content="index, follow">
+  <meta name="theme-color" content="#130e17">
+  <meta property="og:type" content="website">
+  <meta property="og:locale" content="es_ES">
+  <meta property="og:site_name" content="Ruletas del Destino">
+  <meta property="og:title" content="Ruletas del Destino | Sorteo de nombres y números">
+  <meta property="og:description" content="Sortea nombres y números, descubre cada pareja y guarda tus resultados en un juego de temática gótica.">
+  <meta name="twitter:card" content="summary">
+  <link rel="icon" type="image/png" sizes="32x32" href="assets/favicon-32.png">
+  <link rel="icon" type="image/svg+xml" href="assets/favicon.svg">
+  <link rel="apple-touch-icon" sizes="180x180" href="assets/apple-touch-icon.png">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@500;700&family=Cormorant+Garamond:wght@500;700&family=UnifrakturMaguntia&display=swap" rel="stylesheet">
@@ -20,14 +32,65 @@
   <link rel="stylesheet" href="css/components/history.css">
   <link rel="stylesheet" href="css/components/modal.css">
   <link rel="stylesheet" href="css/components/embers.css">
+  <link rel="stylesheet" href="css/components/intro.css">
   <link rel="stylesheet" href="css/base/motion.css">
+  <noscript><style>#intro { display: none; } #game[hidden] { display: block; }</style></noscript>
 </head>
 <body>
   <div id="embers" aria-hidden="true"></div>
 
+  <section class="intro" id="intro" aria-labelledby="intro-title">
+    <div class="intro-frame">
+      <div class="intro-art" aria-hidden="true">
+        <svg class="vampire" viewBox="0 0 400 430" xmlns="http://www.w3.org/2000/svg">
+          <defs>
+            <radialGradient id="moon"><stop stop-color="#f8e6bf"/><stop offset="1" stop-color="#bc9760"/></radialGradient>
+            <linearGradient id="cape" x1="0" x2="1" y1="0" y2="1"><stop stop-color="#79162d"/><stop offset="1" stop-color="#220c1b"/></linearGradient>
+            <linearGradient id="face" x1="0" x2="1"><stop stop-color="#b39a9b"/><stop offset=".5" stop-color="#e7d4c6"/><stop offset="1" stop-color="#ae9194"/></linearGradient>
+          </defs>
+          <circle cx="200" cy="183" r="151" fill="none" stroke="#c9a45c" stroke-opacity=".22"/>
+          <circle cx="200" cy="183" r="137" fill="url(#moon)" opacity=".85"/>
+          <circle cx="200" cy="183" r="123" fill="none" stroke="#543525" stroke-opacity=".35"/>
+          <path d="M66 107q15-24 30 0-15-9-30 0m242 6q14-22 28 0-14-8-28 0M95 76q9-14 18 0-9-5-18 0" fill="#261523"/>
+          <path d="M20 430q12-103 83-126l-15-93 72 51h80l72-51-15 93q71 23 83 126z" fill="#120c18" stroke="#bd965a" stroke-width="2"/>
+          <path class="vampire-collar" d="M92 219l17 119 71-58zm216 0-17 119-71-58z" fill="url(#cape)" stroke="#b37b5e" stroke-width="2"/>
+          <path d="M112 430l24-115 42-35h44l42 35 24 115z" fill="#211622"/>
+          <path d="M159 292l41 115 41-115-20-15h-42z" fill="#dfcbbd"/>
+          <path d="M181 289l19 18 19-18-5 30 12 70-26 25-26-25 12-70z" fill="#651328"/>
+          <path d="M139 430l-7-97 38-41 30 115 30-115 38 41-7 97" fill="#1b1420" stroke="#6b4a48" stroke-width="2"/>
+          <path d="M179 241v39l21 20 21-20v-39" fill="url(#face)"/>
+          <path d="M145 149q-7-76 55-78 62 2 55 78l-8 64q-10 42-47 55-37-13-47-55z" fill="url(#face)" stroke="#60424a" stroke-width="2"/>
+          <path d="M145 169q-19-78 15-99 18-14 40-3 22-11 40 3 34 21 15 99l-11-40q-25-3-44-35-19 32-44 35z" fill="#1b111b"/>
+          <path d="M160 175q13-10 27 0m26 0q14-10 27 0" fill="none" stroke="#3b252b" stroke-width="4" stroke-linecap="round"/>
+          <path class="vampire-eyes" d="M163 183q11 7 22 0m30 0q11 7 22 0" fill="none" stroke="#85283b" stroke-width="3" stroke-linecap="round"/>
+          <path d="M196 184l-5 29 9 3m-14 19q14 7 28 0" fill="none" stroke="#926b6d" stroke-width="2" stroke-linecap="round"/>
+          <path class="vampire-fangs" d="M190 237l3 7 3-6m8 0 3 6 3-7" fill="#fff1d9"/>
+          <path d="M185 310l15 10 15-10-15-9z" fill="#c9a45c"/><circle cx="200" cy="310" r="4" fill="#941c35"/>
+          <path d="M37 360h35m-18-18v35m274-40h28m-14-14v28" stroke="#c9a45c" stroke-opacity=".65"/>
+        </svg>
+      </div>
+      <div class="intro-copy">
+        <p class="intro-eyebrow">Una invitación desde las sombras</p>
+        <h1 id="intro-title">Ruletas<br>del Destino</h1>
+        <div class="intro-divider" aria-hidden="true">✦ <span>☾</span> ✦</div>
+        <p class="intro-quote">«La noche nos reúne. El destino decidirá el resto.»</p>
+        <p class="intro-description">Nuestro anfitrión aguarda la noche para revelar su verdadera naturaleza. ¿Te atreves a descubrir qué pacto te espera?</p>
+        <button type="button" class="intro-button" id="enter-game" autofocus>Entrar al juego <span aria-hidden="true">→</span></button>
+        <p class="intro-note" id="intro-status" role="status">El destino aguarda tu elección</p>
+      </div>
+    </div>
+  </section>
+
+  <div id="game" hidden>
   <header>
-    <h1>Ruletas del Destino</h1>
+    <h1 id="game-title" tabindex="-1">Ruletas del Destino</h1>
     <p class="subtitle">Un nombre, un número, un pacto sellado</p>
+    <div class="music-controls">
+      <button type="button" class="ghost" id="music-toggle">Activar música</button>
+      <button type="button" class="ghost" id="effects-toggle">Silenciar efectos</button>
+      <p id="music-status" role="status"></p>
+      <p id="effects-status" role="status"></p>
+    </div>
     <ol class="steps">
       <li><b>I</b> Escribe los nombres</li>
       <li><b>II</b> Elige los números</li>
@@ -90,6 +153,7 @@
       </div>
     </section>
   </main>
+  </div>
 
   <dialog id="result" aria-labelledby="result-title">
     <canvas id="confetti" aria-hidden="true"></canvas>
@@ -102,6 +166,9 @@
     </form>
   </dialog>
 
+  <script src="js/components/music.js"></script>
+  <script src="js/components/sound-effects.js"></script>
+  <script src="js/components/intro.js"></script>
   <script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.9.3/dist/confetti.browser.min.js"></script>
   <!-- Scripts clásicos (funcionan con doble clic). El orden importa: config → core → components → app -->
   <script src="js/config.js"></script>

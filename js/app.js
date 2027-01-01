@@ -62,18 +62,20 @@
     if (spinning || spinButton.disabled) return;
     setLocked(true);
     statusText.textContent = "Las ruletas giran…";
+    RuletaSoundEffects.prepare();
 
     const pick = (wheel) => Math.floor(Math.random() * wheel.items.length);
     const duration = config.reducedMotion ? 300 : config.spinDuration;
     const [name, number] = await Promise.all([
-      namesWheel.spinTo(pick(namesWheel), duration),
-      numbersWheel.spinTo(pick(numbersWheel), duration * 1.25),
+      namesWheel.spinTo(pick(namesWheel), duration, RuletaSoundEffects.tick),
+      numbersWheel.spinTo(pick(numbersWheel), duration * 1.25, RuletaSoundEffects.tick),
     ]);
 
     pacts.add(name, number);
     save();
     renderHistory();
     statusText.textContent = `${name} ↔ ${number}`;
+    RuletaSoundEffects.selection();
     resultModal.show(name, number);
   }
 

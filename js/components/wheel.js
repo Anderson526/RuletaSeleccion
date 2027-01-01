@@ -77,7 +77,7 @@
         draw();
       },
       redraw: draw,
-      spinTo(index, duration) {
+      spinTo(index, duration, onTick = () => {}) {
         const slice = 360 / items.length;
         const offset = (Math.random() - 0.5) * slice * 0.7;
         const target = -(index + 0.5) * slice + offset;
@@ -85,6 +85,7 @@
         const travel = ((((target - from) * direction) % 360) + 360) % 360;
         const distance = direction * (travel + 360 * Math.round(duration / 900));
         let last = -1;
+        let lastTick = -1;
 
         return new Promise((resolve) => {
           const startTime = performance.now();
@@ -92,6 +93,12 @@
             const t = Math.min(1, Math.max(0, (now - startTime) / duration));
             rotation = from + distance * (1 - Math.pow(1 - t, 4));
             canvas.style.transform = `rotate(${rotation}deg)`;
+
+            const tick = Math.floor(Math.abs(rotation - from) / Math.min(slice, 45));
+            if (tick !== lastTick && t < 1) {
+              lastTick = tick;
+              onTick();
+            }
 
             const current = indexAtPointer();
             if (current !== last) {
